@@ -2,15 +2,19 @@ name: Release
 on:
   release:
     types: [published]
+permissions:
+  contents: read
 jobs:
   build:
     name: Build packages
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     container:
-      image: python:3.12.12-slim-trixie
+      image: python:3.12.12-slim-trixie@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
     steps:
     - uses: actions/checkout@v5
+      with:
+        persist-credentials: false
     - name: Install dependencies
       run: pip install build
     - name: Build packages
