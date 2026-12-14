@@ -12,7 +12,7 @@ jobs:
     container:
       image: python:3.12.12-slim-trixie@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v5.1.0
       with:
         persist-credentials: false
     - name: Install dependencies
@@ -21,7 +21,7 @@ jobs:
       run: |
         python -m build
     - name: Upload artifacts
-      uses: actions/upload-artifact@v5
+      uses: actions/upload-artifact@v5.0.0
       with:
         name: packages
         path: dist/
@@ -35,12 +35,12 @@ jobs:
     needs: build
     steps:
     - name: Download artifacts
-      uses: actions/download-artifact@v6
+      uses: actions/download-artifact@v6.0.0
       with:
         name: packages
         path: dist/
     - name: Publish a Python distribution to test.pypi.org
-      uses: pypa/gh-action-pypi-publish@release/v1
+      uses: pypa/gh-action-pypi-publish@v1.14.3
       with:
         user: __token__
         password: ${{ secrets.TEST_PYPI_API_TOKEN }}
@@ -55,12 +55,12 @@ jobs:
     needs: [build, deploy-testpypi]
     steps:
     - name: Download artifacts
-      uses: actions/download-artifact@v6
+      uses: actions/download-artifact@v6.0.0
       with:
         name: packages
         path: dist/
     - name: Publish a Python distribution to pypi.org
-      uses: pypa/gh-action-pypi-publish@release/v1
+      uses: pypa/gh-action-pypi-publish@v1.14.3
       with:
         user: __token__
         password: ${{ secrets.PYPI_API_TOKEN }}
