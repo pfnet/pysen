@@ -260,6 +260,11 @@ $ pipenv lock --pre
 ```sh
 $ pipenv run tox
 ```
+- After changing a `uses:` line in `.github/workflows/`, regenerate `.github/workflows/actions.lock` with the [gh actions-lock](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies) extension
+```sh
+$ gh extension install github/gh-actions-lock  # once
+$ gh actions-lock
+```
 
 ## mypy presets
 

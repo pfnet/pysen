@@ -6,11 +6,18 @@ on:
       - main
   pull_request:
     types: [opened, reopened, synchronize]
+permissions:
+  contents: read
 jobs:
   update_release_draft:
+    permissions:
+      # writes the draft release
+      contents: write
+      # lists the files of a pull request, no autolabeler is configured
+      pull-requests: read
     runs-on: ubuntu-latest
     steps:
-      - uses: release-drafter/release-drafter@v6
+      - uses: release-drafter/release-drafter@v6.4.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

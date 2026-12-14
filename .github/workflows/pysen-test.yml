@@ -4,15 +4,18 @@ on:
     branches:
       - main
   pull_request: {}
+permissions:
+  contents: read
 jobs:
   tox_post_310:
     name: Run pysen-test
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v5.1.0
       with:
         lfs: false
+        persist-credentials: false
         path: ${{ env.CHECKOUT_PATH }}
     - name: Run test
       uses: ./.github/actions/pysen-test/
@@ -21,9 +24,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v5.1.0
       with:
         lfs: false
+        persist-credentials: false
         path: ${{ env.CHECKOUT_PATH }}
     - name: Run test
       uses: ./.github/actions/pysen-test-post-313/
